@@ -1,0 +1,481 @@
+{
+  "version": "1.0",
+  "as_of": "2026-12-13",
+  "baseline_commit": "8103b82e72efe49e1925836ed536efad66a0d724",
+  "authority": "ANALYZE_AND_PREPARE_ONLY",
+  "note": "Targets are proposed, not commitments. No evidence or approval is conferred by this register.",
+  "projects": [
+    {
+      "id": "h1-boards",
+      "group": "h1",
+      "name": "Notion DBs & GitHub boards",
+      "owner": null,
+      "target_date": "2027-01-31",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Reconcile board specification and ownership",
+      "evidence": "Board configuration export and owner acceptance",
+      "required_paths": [
+        "data/horizons/H1_30d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h1-labels",
+      "group": "h1",
+      "name": "Seed labels & workflows",
+      "owner": null,
+      "target_date": "2027-01-31",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Review issue setting and test dry-run label mapping",
+      "evidence": "Approved mapping and dry-run receipt",
+      "required_paths": [
+        "data/horizons/H1_30d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h1-pulsewatch",
+      "group": "h1",
+      "name": "Guardian Pulsewatch MVP",
+      "owner": null,
+      "target_date": "2027-01-31",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Replay synthetic telemetry and alert tests",
+      "evidence": "Synthetic alert precision and recovery report",
+      "required_paths": [
+        "data/horizons/H1_30d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h1-voting",
+      "group": "h1",
+      "name": "Resonance Voting",
+      "owner": null,
+      "target_date": "2027-01-31",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Test deterministic voting and duplicate prevention",
+      "evidence": "Synthetic vote integrity and accessibility results",
+      "required_paths": [
+        "data/horizons/H1_30d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h1-grants",
+      "group": "h1",
+      "name": "Grant-Hunter Digest",
+      "owner": null,
+      "target_date": "2027-01-31",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Verify source citations and eligibility filters",
+      "evidence": "Sample digest with human-checked sources",
+      "required_paths": [
+        "data/horizons/H1_30d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h1-security-ethics",
+      "group": "h1",
+      "name": "Security & Ethics baseline",
+      "owner": null,
+      "target_date": "2027-01-31",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Document threat model and review gates",
+      "evidence": "Independent security and ethics review record",
+      "required_paths": [
+        "data/horizons/H1_30d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h1-glyph",
+      "group": "h1",
+      "name": "Tarot+Glyph Sync Simulator",
+      "owner": null,
+      "target_date": "2027-01-31",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Separate symbolic UX from physical claims",
+      "evidence": "Symbolic-only test cases and claim review",
+      "required_paths": [
+        "data/horizons/H1_30d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h1-agent-v0",
+      "group": "h1",
+      "name": "Agent Runner v0",
+      "owner": null,
+      "target_date": "2027-01-31",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Test scoped acknowledgments and deny unauthorized actions",
+      "evidence": "Negative authorization tests",
+      "required_paths": [
+        "data/horizons/H1_30d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h2-dao",
+      "group": "h2",
+      "name": "DAO lifecycle smart contracts",
+      "owner": null,
+      "target_date": "2027-02-20",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Test lifecycle on local test fixtures only",
+      "evidence": "Invariant tests and independent contract review",
+      "required_paths": [
+        "data/horizons/H2_50d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h2-portal",
+      "group": "h2",
+      "name": "Portal glTF prototype",
+      "owner": null,
+      "target_date": "2027-02-20",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Validate sample glTF and accessibility",
+      "evidence": "Asset validation and interaction test",
+      "required_paths": [
+        "data/horizons/H2_50d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h2-symbolic-input",
+      "group": "h2",
+      "name": "Symbolic Input Engine MVP",
+      "owner": null,
+      "target_date": "2027-02-20",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Test parsing and deterministic normalization",
+      "evidence": "Golden input/output fixtures",
+      "required_paths": [
+        "data/horizons/H2_50d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h2-ppo",
+      "group": "h2",
+      "name": "RL Fine-Tuning loop (PPO)",
+      "owner": null,
+      "target_date": "2027-02-20",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Evaluate reproducibility on synthetic data",
+      "evidence": "Seeded baseline, evaluation and safety report",
+      "required_paths": [
+        "data/horizons/H2_50d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h2-metrics",
+      "group": "h2",
+      "name": "Metrics & KPI Suite",
+      "owner": null,
+      "target_date": "2027-02-20",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Bind metrics to sources and owners",
+      "evidence": "Metric definitions and reconciliation receipts",
+      "required_paths": [
+        "data/horizons/H2_50d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h2-privacy",
+      "group": "h2",
+      "name": "Privacy, compliance, export review",
+      "owner": null,
+      "target_date": "2027-02-20",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Inventory data classes and release restrictions",
+      "evidence": "Qualified review decision",
+      "required_paths": [
+        "data/horizons/H2_50d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h2-agent-v1",
+      "group": "h2",
+      "name": "Agent Runner v1 + governance gates",
+      "owner": null,
+      "target_date": "2027-02-20",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Test independent review and denial paths",
+      "evidence": "Scope and negative-test evidence",
+      "required_paths": [
+        "data/horizons/H2_50d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h3-starmap",
+      "group": "h3",
+      "name": "Interstellar ICS Starmap",
+      "owner": null,
+      "target_date": "2027-04-01",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Audit astronomical sources and visual labels",
+      "evidence": "Provenance and visualization tests",
+      "required_paths": [
+        "data/horizons/H3_90d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h3-probe",
+      "group": "h3",
+      "name": "Codex Probe II ops plan",
+      "owner": null,
+      "target_date": "2027-04-01",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Run tabletop scenarios without actuation",
+      "evidence": "Assumptions, tabletop results and hazards",
+      "required_paths": [
+        "data/horizons/H3_90d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h3-mythic",
+      "group": "h3",
+      "name": "3D Mythic Codex interface",
+      "owner": null,
+      "target_date": "2027-04-01",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Test asset provenance and accessibility",
+      "evidence": "Usability and source-rights review",
+      "required_paths": [
+        "data/horizons/H3_90d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h3-voice",
+      "group": "h3",
+      "name": "Guardian AI speech layer",
+      "owner": null,
+      "target_date": "2027-04-01",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Test consent, speech quality and data boundaries",
+      "evidence": "Synthetic audio evaluation and privacy review",
+      "required_paths": [
+        "data/horizons/H3_90d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h3-grid",
+      "group": "h3",
+      "name": "Scale to multi-team grid",
+      "owner": null,
+      "target_date": "2027-04-01",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Test least privilege and handoff isolation",
+      "evidence": "Synthetic tenant isolation and handoff tests",
+      "required_paths": [
+        "data/horizons/H3_90d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h3-lunar",
+      "group": "h3",
+      "name": "Ritual scheduler & lunar sync",
+      "owner": null,
+      "target_date": "2027-04-01",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Verify calendar calculations; symbolic framing",
+      "evidence": "Calendar fixtures and explicit symbolic labels",
+      "required_paths": [
+        "data/horizons/H3_90d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "h3-audits",
+      "group": "h3",
+      "name": "Security hardening & audits",
+      "owner": null,
+      "target_date": "2027-04-01",
+      "baseline": "2026 plan card; delivery evidence not established",
+      "next": "Review dependencies and recovery controls",
+      "evidence": "Threat model, remediation and restore evidence",
+      "required_paths": [
+        "data/horizons/H3_90d.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "agrimesh",
+      "group": "agrimesh",
+      "name": "AgriMesh",
+      "owner": null,
+      "target_date": "2027-03-31",
+      "baseline": "Repository or branch artifact exists; qualification not established",
+      "next": "Restore registry, index and validator; rerun 17-document baseline",
+      "evidence": "Independent registry-index reconciliation; zero unresolved errors",
+      "required_paths": [
+        "AgriMesh_Planetary_Platform_Ingestion_Pack_v1_2/06_metadata_registry/registry.json",
+        "AgriMesh_Planetary_Platform_Ingestion_Pack_v1_2/08_automation/scripts/sync_registry_and_index.py"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "vault",
+      "group": "vault",
+      "name": "Gaia Vault claim review",
+      "owner": null,
+      "target_date": "2027-03-31",
+      "baseline": "Repository or branch artifact exists; qualification not established",
+      "next": "Audit per-record completeness and restricted-claim rules",
+      "evidence": "Malformed and unauthorized promotion fixtures rejected",
+      "required_paths": [
+        "gaia-vault/claim-review/scripts/gaia_claim_review_validator.py",
+        "gaia-vault/claim-review/claim_review_template.yaml"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "frontier",
+      "group": "frontier",
+      "name": "Frontier Bridge / PGS-001",
+      "owner": null,
+      "target_date": "2027-03-31",
+      "baseline": "Repository or branch artifact exists; qualification not established",
+      "next": "Resolve VL-02, VL-05, VL-08, VL-11 under controlled research",
+      "evidence": "Independent rerun of 13 layers; explicit HOLD closure",
+      "required_paths": [
+        "gaia-vault/frontier-bridge/validation/PGS-001/pgs_001_validation_summary.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "sac",
+      "group": "sac",
+      "name": "Symbolic Artifact Codex / M03-QA1",
+      "owner": null,
+      "target_date": "2027-03-31",
+      "baseline": "Repository or branch artifact exists; qualification not established",
+      "next": "Reconcile three overlapping branches; review Issues setting",
+      "evidence": "Exact reviewed artifact replay: 3 created then 0 created / 3 skipped",
+      "required_paths": [
+        "orchestration/symbolic_artifact_codex/issues/reviewed/issues_idempotency_fat.jsonl"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "prompt",
+      "group": "prompt",
+      "name": "Prompt governance / scoped agents",
+      "owner": null,
+      "target_date": "2027-03-31",
+      "baseline": "Repository or branch artifact exists; qualification not established",
+      "next": "Reconcile prompt design branches and scope registry",
+      "evidence": "Independent scope, denial, and no-self-approval tests",
+      "required_paths": [
+        "orchestration/agents/agent_registry.yaml",
+        "orchestration/governance/governance_gates.yaml"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "qf04",
+      "group": "qf04",
+      "name": "QF04-XH",
+      "owner": null,
+      "target_date": "2027-03-31",
+      "baseline": "Repository or branch artifact exists; qualification not established",
+      "next": "Review reconstruction failures and third-party relay exposure; establish authorized isolated network",
+      "evidence": "Reproducible source hashes, independent host/recovery evidence, security review",
+      "required_paths": [
+        "qf04_xh/source_v3/SHA256SUMS",
+        "qf04_xh/source_v3/reconstruct_and_verify.sh",
+        "qf04_xh/oracle_v1/test_remote_worker_control.py"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "steamers",
+      "group": "steamers",
+      "name": "STEAMERS qualification",
+      "owner": null,
+      "target_date": "2027-03-31",
+      "baseline": "Repository or branch artifact exists; qualification not established",
+      "next": "Reconcile qualification branch and inspect versioned replay results",
+      "evidence": "Independent A01/A02 replay receipts and rollback review",
+      "required_paths": [
+        ".github/workflows/steamers-a01-requal-v5.yml"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "governance",
+      "group": "governance",
+      "name": "Governance and domain gates",
+      "owner": null,
+      "target_date": "2027-03-31",
+      "baseline": "Repository or branch artifact exists; qualification not established",
+      "next": "Resolve vocabulary mismatch and assign independent review owners",
+      "evidence": "Decision ledger with evidence, review, authorization and rollback references",
+      "required_paths": [
+        "governance/README.md",
+        "orchestration/governance/governance_gates.yaml"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    },
+    {
+      "id": "hygiene",
+      "group": "hygiene",
+      "name": "Repository and integration hygiene",
+      "owner": null,
+      "target_date": "2027-03-31",
+      "baseline": "Repository or branch artifact exists; qualification not established",
+      "next": "Compare and disposition non-main branches; preserve holds",
+      "evidence": "Owner-approved merge/defer/prune decisions and secret/IP review",
+      "required_paths": [
+        "ops/project-boards.json",
+        "ops/labels.json"
+      ],
+      "status": "HOLD_PENDING_EVIDENCE",
+      "authority": "ANALYZE_AND_PREPARE_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+name: "2027 H1 — 30-day execution readiness"
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ["h1-boards","h1-labels","h1-pulsewatch","h1-voting","h1-grants","h1-security-ethics","h1-glyph","h1-agent-v0"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Read-only project readiness inventory
+        env:
+          PROJECT_ID: ${{ matrix.project }}
+        run: python3 ops/2027/readiness.py --project "$PROJECT_ID"
