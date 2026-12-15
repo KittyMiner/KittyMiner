@@ -2,33 +2,73 @@ name: Retrospective Scheduler (30/50/90d)
 on:
   schedule:
     - cron: '15 13 * * *'
+  workflow_dispatch:
+    inputs:
+      publish_issues:
+        description: 'Explicitly publish generic retrospective issues when enabled'
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - '.github/workflows/retros.yml'
+      - 'ops/retros-*.cjs'
+      - 'data/horizons/*.json'
 permissions:
-  issues: write
   contents: read
+concurrency:
+  group: retros-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   plan:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test planner
+        run: node ops/retros-test.cjs
+      - name: Generate evidence-labeled report
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const {plan} = require('./ops/retros-plan.cjs');
+          const load = name => JSON.parse(fs.readFileSync('data/horizons/'+name,'utf8'));
+          const report = plan(load('retros.json'), ['H1_30d.json','H2_50d.json','H3_90d.json'].map(load), new Date().toISOString().slice(0,10));
+          fs.mkdirSync('retros-output',{recursive:true});
+          fs.writeFileSync('retros-output/report.json', JSON.stringify(report,null,2)+'\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## Retrospective planning report\n\n```json\n'+JSON.stringify(report,null,2)+'\n```\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrospective-planning-report
+          path: retros-output/report.json
+          retention-days: 30
+          if-no-files-found: error
+  publish:
+    needs: plan
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_issues && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/github-script@v7
         with:
           script: |
-            const fs = require('fs');
-            const cfg = JSON.parse(fs.readFileSync('data/horizons/retros.json','utf8'));
-            const start = new Date(`${cfg.start_date}T00:00:00Z`);
-            const today = new Date(new Date().toISOString().slice(0,10) + 'T00:00:00Z');
-            for (const d of cfg.windows) {
-              const due = new Date(start.getTime() + d*86400000);
-              if (today.getTime() !== due.getTime()) continue;
-              const title = `Retrospective (${d}d) — prune/merge/fork`;
-              const q = `repo:${context.repo.owner}/${context.repo.repo} is:issue in:title \"${title}\"`;
-              const existing = await github.rest.search.issuesAndPullRequests({q});
-              if (existing.data.total_count > 0) continue;
-              await github.rest.issues.create({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                title,
-                body: `Auto-generated ${d}-day retrospective.\n\n- [ ] Review progress and KPI evidence\n- [ ] Prune stale prompts/workstreams\n- [ ] Merge convergent work\n- [ ] Fork promising unresolved paths\n- [ ] Reassess risks and governance gates\n- [ ] Update next-horizon priorities`,
-                labels: ['retro']
-              });
+            const repo = context.repo;
+            const info = await github.rest.repos.get(repo);
+            if (!info.data.has_issues) { core.notice('Issue publishing blocked: Issues disabled. Planning report remains available.'); return; }
+            const fs = require('node:fs');
+            const {plan} = require(process.env.GITHUB_WORKSPACE+'/ops/retros-plan.cjs');
+            const load = n => JSON.parse(fs.readFileSync('data/horizons/'+n,'utf8'));
+            const report = plan(load('retros.json'),['H1_30d.json','H2_50d.json','H3_90d.json'].map(load),new Date().toISOString().slice(0,10));
+            const existing = await github.paginate(github.rest.issues.listForRepo,{...repo,state:'all',per_page:100});
+            for (const c of report.checkpoints.filter(x=>x.review_due)) {
+              const marker = '<!-- '+c.id+' -->';
+              const legacy = `Retrospective (${c.days}d) — prune/merge/fork`;
+              if (existing.some(i=>!i.pull_request && ((i.body||'').includes(marker)||i.title===legacy))) continue;
+              await github.rest.issues.create({...repo,title:`Retrospective (${c.days}d) — ${c.due}`,body:marker+'\nReview planning metadata and request actual evidence.\n- [ ] Review progress\n- [ ] Prune / merge / fork proposals\n- [ ] Confirm risks and approvals\nNo production authority or completion implied.'});
             }
