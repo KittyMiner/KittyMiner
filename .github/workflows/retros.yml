@@ -2,6 +2,7 @@ name: Retrospective Scheduler (30/50/90d)
 on:
   schedule:
     - cron: '15 13 * * *'
+  workflow_dispatch:
 permissions:
   issues: write
   contents: read
@@ -19,7 +20,7 @@ jobs:
             const today = new Date(new Date().toISOString().slice(0,10) + 'T00:00:00Z');
             for (const d of cfg.windows) {
               const due = new Date(start.getTime() + d*86400000);
-              if (today.getTime() !== due.getTime()) continue;
+              if (today.getTime() < due.getTime()) continue;
               const title = `Retrospective (${d}d) — prune/merge/fork`;
               const q = `repo:${context.repo.owner}/${context.repo.repo} is:issue in:title \"${title}\"`;
               const existing = await github.rest.search.issuesAndPullRequests({q});
@@ -28,7 +29,6 @@ jobs:
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 title,
-                body: `Auto-generated ${d}-day retrospective.\n\n- [ ] Review progress and KPI evidence\n- [ ] Prune stale prompts/workstreams\n- [ ] Merge convergent work\n- [ ] Fork promising unresolved paths\n- [ ] Reassess risks and governance gates\n- [ ] Update next-horizon priorities`,
-                labels: ['retro']
+                body: `Auto-generated ${d}-day retrospective.\n\n- [ ] Review progress and KPI evidence\n- [ ] Prune stale prompts/workstreams\n- [ ] Merge convergent work\n- [ ] Fork promising unresolved paths\n- [ ] Reassess risks and governance gates\n- [ ] Update next-horizon priorities`
               });
             }
